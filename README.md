@@ -21,15 +21,23 @@
 
 این راهنما برای **Ubuntu 22.04 یا 24.04** با systemd و نصب مستقیم 3X-UI روی همان سرور است.
 
-**وارپ از قبل نصب است؟** در پوشهٔ پروژه `bash warp.sh check` را اجرا کنید. اگر `warp=on` یا `warp=plus` دیدید، مستقیم به [تنظیم پنل](#panel) بروید.
+بدون Git و بدون ورود به گیت‌هاب، با کاربر root در پوشهٔ خانگی اجرا کنید. هر دستور [اسکریپت](warp.sh) را با نام `warp.sh` ذخیره می‌کند و فایل هم‌نام را جایگزین می‌کند. پیش از اجرا محتوای آن را بررسی کنید.
 
-**نصب تازه** · با کاربر root روی سرور اجرا کنید.
+**وارپ از قبل نصب است؟** فقط اتصال را بررسی کنید.
 
 ~~~bash
-git clone https://github.com/nonnoqteh/3x-ui-warp.git && cd 3x-ui-warp && bash warp.sh install
+curl -fsSL https://raw.githubusercontent.com/nonnoqteh/3x-ui-warp/main/warp.sh -o warp.sh && bash warp.sh check
 ~~~
 
-این دستور به Git و دسترسی خواندن مخزن نیاز دارد. اگر روی سرور به مخزن دسترسی ندارید، از **Code → Download ZIP** استفاده کنید، پوشهٔ استخراج‌شده را به سرور منتقل کنید و داخل آن `bash warp.sh install` را اجرا کنید.
+اگر `warp=on` یا `warp=plus` دیدید، مستقیم به [تنظیم پنل](#panel) بروید.
+
+**نصب تازه**
+
+~~~bash
+curl -fsSL https://raw.githubusercontent.com/nonnoqteh/3x-ui-warp/main/warp.sh -o warp.sh && bash warp.sh install
+~~~
+
+اگر curl نصب نیست، ابتدا `apt-get update && apt-get install -y curl ca-certificates` را اجرا کنید.
 
 اسکریپت WARP را نصب یا به‌روزرسانی می‌کند، ثبت‌نام قبلی را نگه می‌دارد و اتصال را می‌آزماید. در اولین اجرا ممکن است Cloudflare تأیید شرایط را بخواهد. پیام **WARP OK** یعنی پروکسی آماده است.
 
